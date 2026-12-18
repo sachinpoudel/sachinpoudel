@@ -1,3 +1,135 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --color-paper: 250 250 250;          /* #FAFAFA archival white */
+    --color-surface: 255 255 255;        /* #FFFFFF pure white */
+    --color-surface-subtle: 242 242 242; /* #F2F2F2 light neutral */
+    --color-ink: 10 10 10;               /* #0A0A0A obsidian ink */
+    --color-ink-secondary: 64 64 64;     /* #404040 graphite */
+    --color-ink-muted: 102 102 102;      /* #666666 slate neutral */
+    --color-rule: 222 222 222;           /* #DEDEDE crisp hairline */
+    --color-rule-strong: 10 10 10;       /* #0A0A0A bold rule */
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-paper: 10 10 10;             /* #0A0A0A deep black */
+    --color-surface: 17 17 17;           /* #111111 elevated charcoal */
+    --color-surface-subtle: 26 26 26;    /* #1A1A1A subtle surface */
+    --color-ink: 245 245 245;            /* #F5F5F5 chalk white */
+    --color-ink-secondary: 190 190 190;  /* #BEBEBE soft silver */
+    --color-ink-muted: 138 138 138;      /* #8A8A8A neutral gray */
+    --color-rule: 42 42 42;              /* #2A2A2A dark hairline */
+    --color-rule-strong: 245 245 245;    /* #F5F5F5 crisp white rule */
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 300ms ease, color 300ms ease;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-ink));
+    color: rgb(var(--color-paper));
+  }
+
+  :focus-visible {
+    outline: 1.5px solid rgb(var(--color-ink));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Subtle classical architectural grid backdrop */
+  .editorial-grid-bg {
+    background-image: linear-gradient(
+        to right,
+        rgb(var(--color-rule) / 0.35) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        rgb(var(--color-rule) / 0.35) 1px,
+        transparent 1px
+      );
+    background-size: 72px 72px;
+  }
+
+  /* Classical double hairline divider */
+  .double-rule {
+    border-top: 1px solid rgb(var(--color-rule-strong));
+    border-bottom: 1px solid rgb(var(--color-rule));
+    height: 4px;
+  }
+
+  /* Animated underline link */
+  .editorial-link {
+    position: relative;
+    display: inline-block;
+  }
+
+  .editorial-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-link:hover::after,
+  .editorial-link[data-active="true"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Editorial drop cap */
+  .drop-cap::first-letter {
+    font-family: "Playfair Display", Georgia, serif;
+    float: left;
+    font-size: 3.6rem;
+    line-height: 0.82;
+    padding-right: 0.6rem;
+    padding-top: 0.25rem;
+    font-weight: 500;
+    color: rgb(var(--color-ink));
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in {
+    animation: none !important;
+  }
+}

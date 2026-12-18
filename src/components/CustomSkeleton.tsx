@@ -1,41 +1,40 @@
-// src/components/CustomSkeleton.tsx
-import React from "react";
-import Skeleton from "@mui/material/Skeleton";
+import React from 'react';
 
 type Props = {
-  variant?: "text" | "rectangular" | "circular"; // skeleton type
-  width?: string | number; // width of skeleton
-  height?: string | number; // height of skeleton
-  count?: number; // number of skeleton lines (for paragraphs)
-  spacing?: number; // optional spacing between lines
+  variant?: 'text' | 'rectangular' | 'circular';
+  width?: string | number;
+  height?: string | number;
+  count?: number;
+  spacing?: number;
 };
 
 const CustomSkeleton: React.FC<Props> = ({
-  variant = "text",
-  width = "100%",
-  height,
+  variant = 'text',
+  width = '100%',
+  height = '1rem',
   count = 1,
-  spacing = 1,
+  spacing = 8,
 }) => {
+  const radiusClass =
+    variant === 'circular'
+      ? 'rounded-full'
+      : variant === 'rectangular'
+        ? 'rounded-none'
+        : 'rounded-sm';
+
   return (
     <>
-      {Array(count)
-        .fill(0)
-        .map((_, i) => (
-          <Skeleton
-            key={i}
-            variant={variant}
-            width={width}
-            height={height}
-            sx={{
-              mb: i < count - 1 ? spacing : 0,
-              bgcolor: "grey.800",
-              "@media (prefers-color-scheme: dark)": {
-                bgcolor: "grey.700",
-              },
-            }}
-          />
-        ))}
+      {Array.from({ length: count }).map((_, i) => (
+        <div
+          key={i}
+          className={`animate-pulse bg-surface-subtle border border-rule ${radiusClass}`}
+          style={{
+            width,
+            height,
+            marginBottom: i < count - 1 ? spacing : 0,
+          }}
+        />
+      ))}
     </>
   );
 };

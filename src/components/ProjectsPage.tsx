@@ -1,104 +1,116 @@
-import React from 'react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowUpRight, Eye } from 'lucide-react';
+import { PROJECTS, type Project } from '../data/projects';
+import type { PageRoute } from './Navbar';
+import ProjectModal from './ProjectModal';
 
-export default function ProjectsPage() {
-  const allProjects = [
-  
-    {
-      title: "A blog App",
-      tech: " React, Node,Express and MongoDB",
-      description: "A full-stack blogging platform with user authentication, blog CRUD operations. You can find code on GitHub. Currently, this might not work as expected due to deployment issues. But works fine in local environment",
-      status : "Live",
-      year : "2025",
-      link: "https://a-full-stack-blog-app.onrender.com/"
+interface ProjectsPageProps {
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
+}
 
-    
-    },
-    {
-      title: "A CSIT Notes App",
-      tech: "Express React Node  TS Supabase",
-      description: "A Complete Notes Website for BSc.CSIT students, providing resources, notes, and study materials for all semesters. Currently looking for team members to improve it.",
-      status : "Development",
-      year : "2025",
-      link: "https://mycsitpath-f.onrender.com/"
-
-    },
-    {
-      title: "Intermediate Ecommmerce Backend",
-      tech: " TypeScript NodeJs ExpressJs Postgres and Prisma ORM",
-      description: "A Intermediate level ecommerce backend with crud , Advanced Error handling and best Practices.",
-      status : "Development",
-      year : "2025",
-      link: "https://github.com/sachinpoudel/Intermediate_Ecommerce_Backend"
-
-    
-    },
-    {
-      title: "A  Group Chat Application",
-      tech: "TypeScript NodeJs ExpressJs Socket.io and MongoDB",
-      description: "A fun project to build a real-time group chat application using Socket.io for real-time communication and MongoDB for storing chat history.",
-      status : "Live",
-      year : "2025",
-      link: "https://chat-mu73.onrender.com"
-
-    
-    },
-  ];
+export default function ProjectsPage({ onNavigate }: ProjectsPageProps) {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-16 bg-white/40 dark:bg-gray-900/40 backdrop-blur-sm min-h-screen shadow-2xl border-x border-gray-200/40 dark:border-gray-700/40">
+    <div className="max-w-5xl mx-auto px-6 md:px-10 bg-paper/95 md:border-x border-rule min-h-[75vh] pb-20">
       {/* Header */}
-      <div className="mb-16">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-gray-700 to-blue-800 dark:from-white dark:via-gray-200 dark:to-blue-200 bg-clip-text text-transparent mb-4">
-          All Projects
-        </h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400">
-          A collection of projects I've built using various technologies and frameworks.
-        </p>
-      </div>
+      <section className="pt-12 pb-10 md:pt-16 md:pb-12 animate-fade-up">
+        <button
+          type="button"
+          onClick={() => onNavigate('home', 'top')}
+          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-muted hover:text-ink transition-colors mb-6"
+        >
+          <ArrowLeft
+            size={13}
+            strokeWidth={1.75}
+            className="transition-transform duration-200 group-hover:-translate-x-0.5"
+          />
+          <span>Back</span>
+        </button>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        {allProjects.map((project, index) => (
-          <div key={index} className="group p-6 bg-gradient-to-br from-white/70 to-gray-50/70 dark:from-gray-800/50 dark:to-gray-900/50 rounded-2xl border border-gray-200/40 dark:border-gray-700/40 hover:border-blue-300/60 dark:hover:border-blue-500/60 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10 hover:-translate-y-1 backdrop-blur-sm">
-            <div className="flex justify-between items-start mb-3">
-              <h3 className="text-xl font-bold">
-              <a
-    href={project.link}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-400"
-  >
-    {project.title}
-  </a>
-              </h3>
-              <div className="flex items-center space-x-2">
-                <span className={`text-xs px-2 py-1 rounded-full font-medium ${
-                  project.status === 'Live' 
-                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400'
-                    : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'
-                }`}>
-                  {project.status}
-                </span>
-                <span className="text-xs text-gray-500 dark:text-gray-400 font-mono">
+        <div className="double-rule mb-10" aria-hidden="true" />
+
+        <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-[-0.02em] text-ink leading-none">
+          All{' '}
+          <span className="italic font-normal text-ink-secondary">
+            Projects
+          </span>
+        </h1>
+      </section>
+
+      {/* Projects Grid */}
+      <section
+        className="grid gap-6 md:grid-cols-2 animate-fade-up"
+        style={{ animationDelay: '70ms' }}
+      >
+        {PROJECTS.map((project) => (
+          <article
+            key={project.id}
+            className="group flex flex-col justify-between bg-surface border border-rule hover:border-rule-strong transition-colors duration-200 p-7"
+          >
+            <div>
+              <div className="flex items-baseline justify-between gap-3 pb-4 mb-5 border-b border-rule">
+                <h2 className="font-serif text-2xl sm:text-[26px] font-medium tracking-tight text-ink leading-snug">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="editorial-link"
+                  >
+                    {project.title}
+                  </a>
+                </h2>
+                <span className="font-mono text-[11px] text-ink-muted tabular-nums shrink-0">
                   {project.year}
                 </span>
               </div>
-            </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 font-mono bg-gray-100/60 dark:bg-gray-800/60 px-3 py-1 rounded-lg inline-block">
-              {project.tech}
-            </p>
-            <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-              {project.description}
-            </p>
-          </div>
-        ))}
-      </div>
 
-      {/* Footer */}
-      <div className="mt-20 pt-8 border-t border-gray-200/40 dark:border-gray-700/40">
-        <p className="text-sm text-gray-500 dark:text-gray-400 text-center font-medium">
-          © {new Date().getFullYear()} sachin
-        </p>
-      </div>
+              <p className="text-[14.5px] leading-relaxed text-ink-secondary mb-6">
+                {project.description}
+              </p>
+            </div>
+
+            <div>
+              <div className="flex flex-wrap gap-1.5 mb-6">
+                {project.tech.map((item) => (
+                  <span
+                    key={item}
+                    className="font-mono text-[11px] px-2 py-0.5 border border-rule bg-surface-subtle/60 text-ink-secondary group-hover:text-ink transition-colors"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-rule flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted hover:text-ink transition-colors"
+                >
+                  <Eye size={13} strokeWidth={1.75} />
+                  <span>Details</span>
+                </button>
+
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-rule-strong bg-paper text-ink group-hover:bg-ink group-hover:text-paper transition-colors font-mono text-[11px] uppercase tracking-[0.14em]"
+                >
+                  <span>{project.linkLabel ?? 'Open'}</span>
+                  <ArrowUpRight size={13} strokeWidth={1.75} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </div>
   );
 }

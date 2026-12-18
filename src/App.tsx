@@ -1,39 +1,79 @@
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
+import { useEffect, useState } from 'react';
+import Navbar, { type PageRoute } from './components/Navbar';
 import HomePage from './components/HomePage';
 import ProjectsPage from './components/ProjectsPage';
+import Footer from './components/Footer';
+
+function getInitialTheme(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch {
+    return false;
+  }
+}
 
 function App() {
-  const [darkMode, setDarkMode] = useState(false);
-  const [currentPage, setCurrentPage] = useState('home');
+  const [darkMode, setDarkMode] = useState<boolean>(getInitialTheme);
+  const [currentPage, setCurrentPage] = useState<PageRoute>('home');
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      setDarkMode(true);
-    }
-  }, []);
-
-  useEffect(() => {
+    const root = document.documentElement;
     if (darkMode) {
-      document.documentElement.classList.add('dark');
+      root.classList.add('dark');
       localStorage.setItem('theme', 'dark');
     } else {
-      document.documentElement.classList.remove('dark');
+      root.classList.remove('dark');
       localStorage.setItem('theme', 'light');
     }
   }, [darkMode]);
 
+  const handleNavigate = (page: PageRoute, sectionId?: string) => {
+    setCurrentPage(page);
+
+    if (sectionId && sectionId !== 'top') {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 40);
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-cyan-50/20 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 text-gray-900 dark:text-gray-100 transition-all duration-500">
-      <Navbar 
-        darkMode={darkMode} 
-        setDarkMode={setDarkMode}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
+    <div className="min-h-screen flex flex-col bg-paper text-ink transition-colors duration-300 relative">
+      {/* Subtle architectural grid texture behind the editorial sheet */}
+      <div
+        className="fixed inset-0 editorial-grid-bg opacity-45 pointer-events-none"
+        aria-hidden="true"
       />
-      
-      {currentPage === 'home' ? <HomePage /> : <ProjectsPage />}
+
+      <div className="relative z-10 flex flex-col min-h-screen">
+        <Navbar
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+          currentPage={currentPage}
+          onNavigate={handleNavigate}
+        />
+
+        <main className="flex-1">
+          {currentPage === 'home' ? (
+            <HomePage onNavigate={handleNavigate} />
+          ) : (
+            <ProjectsPage onNavigate={handleNavigate} />
+          )}
+        </main>
+
+        <Footer onNavigate={handleNavigate} />
+      </div>
     </div>
   );
 }
