@@ -102,6 +102,12 @@ export default function HomePage({ onNavigate }: HomePageProps) {
               </div>
               <div className="py-3.5 flex items-center justify-between gap-4">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                  Stack
+                </dt>
+                <dd className="text-ink font-medium text-right">.Net</dd>
+              </div>
+              <div className="py-3.5 flex items-center justify-between gap-4">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                   Projects
                 </dt>
                 <dd className="font-mono text-ink tabular-nums">
